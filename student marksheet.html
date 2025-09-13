@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>student merit</title>
+</head>
+<body>
+
+   <h2 style="text-align: center;">student Reslt information: </h2>
+
+  <div style="text-align: center;">
+
+
+    <label for="maths">Maths</label>
+    <input type="text" placeholder="enter Maths marks" id="maths"> <br><br>
+    <label for="physics">physics</label>
+        <input type="text" placeholder="enter physics marks" id="physics"> <br><br>
+    <label for="chemestry">Chemestry</label>
+        <input type="text" placeholder="enter chemestrey marks marks" id="chemestry"> <br><br>
+
+    <label for="hindi">Hindi</label>
+        <input type="text" placeholder="enter hindi marks" id="hindi"> <br><br>
+    <label for="english">English</label>
+      <input type="text" placeholder="enter english marks" id="english"> <br><br>
+
+<button onclick="showresult()"> Result</button>
+  </div>
+  <div id="container" style="text-align: center;
+  border-radius: 10px solid black;
+  padding: 15px;
+  background-color: black;
+  color: white;
+  margin-top: 15px;
+  padding: 15px;
+  row-gap: 15px;
+  
+  " 
+  ></div>
+
+
+<script>
+
+    function showresult (){
+      
+
+      // alert('whata problem bro')
+         var  maths= Number(document.getElementById('maths').value)
+     var physics= Number(document.getElementById('physics').value)
+  var chemestry= Number(document.getElementById('chemestry').value)
+    var hindi= Number(document.getElementById('hindi').value)
+   var english= Number( document.getElementById('english').value)
+
+
+ let   totalmarks=[maths,physics,chemestry,hindi,english];
+ let subjects=["maths","physics","chemestry","hindi", "english"]
+
+ document.getElementById('container').innerHTML=""
+
+    var i=0;
+    let allmarks=0;
+    let percentage=0;
+  
+    for(marks of  totalmarks)
+
+{
+
+
+
+ document.getElementById('container').innerHTML +=
+` student obted marks in ${subjects[i]} =  ${marks}  <br>`
+
+i++;
+   
+   allmarks+=marks;
+     percentage= allmarks/totalmarks.length
+
+
+  }
+
+ document.getElementById('container').innerHTML+=`tatal marks of all  subject ${allmarks}  <br>   <br>`
+ document.getElementById('container').innerHTML+=`percentage  of all  subject ${percentage}   <br> <br>`
+
+
+ 
+if(percentage<=33)
+{
+document.getElementById('container').innerHTML+=`student fail in  ${subjects[i]}  and marks = ${marks} <br>  <br>`
+
+}
+  else if( percentage>=33 && percentage<=45){
+
+document.getElementById('container').innerHTML+=`student pass with third divison <br>  <br>`
+
+
+}
+
+  else if( percentage>=45 && percentage <=60){
+
+document.getElementById('container').innerHTML+=`student pass with  second divison <br> <br>`
+
+
+}
+
+else if  ( percentage>=60 && percentage <=100){
+
+document.getElementById('container').innerHTML+=`student pass with  First  divison congratulation <br <br >`
+
+    }
+  }
+
+</script>
+ <br>
+
+</body>
+</html>
+
